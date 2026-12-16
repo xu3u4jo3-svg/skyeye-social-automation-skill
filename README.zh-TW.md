@@ -16,7 +16,7 @@
   [![SkyEye AI](https://img.shields.io/badge/官網-SkyEye%20AI%20天眼量化-F5B73B?style=for-the-badge&logo=googlechrome&logoColor=0B101B)](https://skyeyeai.xyz/zh)
   [![Instagram](https://img.shields.io/badge/Instagram-@dragon__smc__crypto-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/dragon_smc_crypto/)
   [![Threads](https://img.shields.io/badge/Threads-@dragon__smc__crypto-000000?style=for-the-badge&logo=threads&logoColor=white)](https://www.threads.com/@dragon_smc_crypto)
-  [![Visibility](https://img.shields.io/badge/狀態-私人預覽審核版-38BDF8?style=for-the-badge)](#)
+  [![狀態](https://img.shields.io/badge/狀態-開源公開版-38BDF8?style=for-the-badge)](https://github.com/xu3u4jo3-svg/skyeye-social-automation-skill)
   [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](./LICENSE)
 </div>
 
