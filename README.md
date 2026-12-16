@@ -4,8 +4,14 @@
   <br/><br/>
 
   **English** | [繁體中文](./README.zh-TW.md)
+  &nbsp;·&nbsp;
+  [Architecture](#end-to-end-architecture) ·
+  [Live Showcase](#live-in-production--powered-by-skyeye-ai) ·
+  [Video Pipeline](#dual-short-video-rendering-pipeline) ·
+  [Cadence](#daily--weekly-automation-cadence-v41--video5) ·
+  [Install](#installation)
 
-  <br/>
+  <br/><br/>
 
   [![SkyEye AI](https://img.shields.io/badge/Platform-SkyEye%20AI-F5B73B?style=for-the-badge&logo=googlechrome&logoColor=0B101B)](https://skyeyeai.xyz/zh)
   [![Instagram](https://img.shields.io/badge/Instagram-@dragon__smc__crypto-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/dragon_smc_crypto/)
@@ -18,15 +24,18 @@
 
 ## Overview
 
-**SkyEye Social Automation Skill** packages an end-to-end, production-tested autonomous media and social operations architecture into a portable AI Agent Skill (compatible with **Antigravity**, **Claude Code**, and standard `SKILL.md` workflows).
+**SkyEye Social Automation Skill** packages an end-to-end, live-production **V4.1 + `video5`** media and social operations architecture into a portable AI Agent Skill (compatible with **Antigravity**, **Claude Code**, and standard `SKILL.md` workflows).
 
-It gives AI coding agents a deterministic blueprint to build, debug, and operate:
+### Live V4.1 + `video5` Spec Snapshot
 
-- **Zero-jitter vertical & horizontal video generation** (`HTML5 + window.setT(sec)` → headless Playwright `30fps` pipe → FFmpeg `libx264` + NumPy procedural `-16 LUFS` SFX, no non-native TTS).
-- **Vertex AI grounded finance news & de-AI copywriting** (`gemini-3.8-flash` / `gemini-4-argon`, `Decimal ROUND_HALF_UP` numeric verification, 125-char mobile Hook rule, daily budget fuse).
-- **6-Exchange official campaign aggregator** (Bybit, Binance, OKX, Bitunix, CoinW TG, Ourbit → compliance keyword filtering → AI normalization → data-driven `1080×1350` cards & Reels).
-- **Dual fail-closed compliance gates** (`publish_gate.py` + `guard_v4` blackout windows, SHA-256 duplicate ledger, isolated `LIVE_PUBLISH = False` dry-run sandbox).
-- **Multi-platform publishing & adaptive growth loop** (GCS primary CDN, Telegram, Threads, IG Feed/Carousels/Reels with `2×180s` poll retries, automatic Pillow `1080×1920` IG Story share, 5-minute keyword DM/comment responder, and weekly saved/shares audit).
+| Dimension | Production Specification |
+|---|---|
+| **Dual Video Engines** | **Engine A** (`HTML5 setT` → Playwright `30fps` → FFmpeg `libx264`) &amp; **Engine B** (`video5/reel_engine.py` Pillow cards + zoom + bright cover, `300px`/`380px` UI safe zone), muxed with procedural NumPy `-16 LUFS` SFX (zero unnatural TTS) |
+| **V4.1 Copy Standard** | Strict **3-line format (`three_lines`)**: Conclusion / Verified Numbers / Single Rotating Question + disclaimer (`僅供參考，非投資建議`), zero hashtags in post body |
+| **Platform Daily Caps** | Threads max `8/day` · IG max `5/day` · IG Reels max `3/day` strictly in `17:00–20:00` · IG Story max `4/day` (auto-shared after IG posts) · Telegram unlimited |
+| **Quality &amp; AI Gate** | **5-Question Quality Gate** + **23-term SMC/derivatives plain-language gloss checker** (`qmn_shadow.py`, max 3 rewrites, `NT$15` reserved for core pipeline inside `NT$30/day` Vertex AI fuse) |
+| **Keyword Auto-Reply** | `video5/keyword_reply.py` (config-gated `data/keyword_replies.json`, 5m poll, IG Private Reply DM `30/hr` + Threads public reply `20/hr`, auto-disables on `PERM_ERR`) |
+| **Zero-Leak Compliance** | Fail-closed `publish_gate.py` + `guard_v4` (`LIVE_PUBLISH = False` dry-run sandbox) + OS file-lock single-instance daemon (`run_guarded.py`) + 0 secrets in repo |
 
 ---
 
@@ -40,67 +49,70 @@ It gives AI coding agents a deterministic blueprint to build, debug, and operate
 
 | Stage | Key Components | Primary Responsibility |
 |---|---|---|
-| **01 · Data & Exchange Fetch** | `fetch*.py`, `tools/fetch_exchange_promos.py` | Real-time spot/deriv/options snapshots, tier-1 finance news, and 6-exchange official campaign scraping. |
-| **02 · AI Grounding & De-AI** | `vertex_ai_client.py`, `news_pipeline.py`, `tg_deepdive_engine.py` | Filters `thought` chain leakage, enforces `Decimal` number grounding, applies `de_ai_filter` & 125-char Hooks under a strict daily spend cap. |
-| **03 · Visual & Video Render** | `run.ps1`, `build/video.py`, `build/sfx.py`, `video5/`, `carousel_builder.py`, `ig_story_publisher.py` | Deterministic `window.setT(sec)` frame pipe, `-16 LUFS` procedural SFX, 6-slide SVG Carousels, and safe-area `1080×1920` Stories. |
-| **04 · Fail-Closed Gates** | `publish_gate.py`, `tools/check.py`, `guard_v4/` | Enforces 90m freshness, banned-word regex, market-brief blackouts (`08:10 / 14:10 / 20:10 ±20m`), and SHA-256 dedupe ledger. |
-| **05 · Multi-Platform Delivery** | `gcp_engine.py`, `robust_cdn.py`, `v3_cadence_daemon.py` | GCS CDN primary upload, TG/Threads/IG publishing, `2×180s` IG Reels container polling, and automatic IG Story cross-posting. |
-| **06 · Growth & Supervision** | `auto_comment_responder.py`, `niche_engagement_pack.py`, `weekly_report.py`, `run_guarded.py` | 5m keyword DM/reply routing, anti-ban manual comment drafts, weekly saved/shares ranking, and OS file-lock single-instance supervision. |
+| **01 · Data &amp; Exchange Fetch** | `fetch*.py`, `tools/fetch_exchange_promos.py`, `calendar_builder.py` | Real-time spot/deriv/options snapshots, tier-1 finance news, Sunday 22:00 macro calendar build, and 6-exchange official campaign scraping. |
+| **02 · AI Grounding &amp; 5-Q Gate** | `vertex_ai_client.py`, `news_pipeline.py`, `guard_v4/format_v4.py`, `video5/qmn_shadow.py` | Filters `thought` chain leakage, enforces `Decimal ROUND_HALF_UP` grounding, formats strict 3-line copy, and verifies **23 jargon terms** have plain-language glosses. |
+| **03 · Dual Visual &amp; Video Render** | `run.ps1`, `build/video.py`, `video5/reel_engine.py`, `guard_v4/smc_carousel.py`, `ig_story_publisher.py` | Engine A (Playwright `setT` pipe) + Engine B (`video5` Pillow zoom + bright covers, `300px`/`380px` safe margins), `-16 LUFS` procedural SFX, and 6-deck SMC carousels. |
+| **04 · Fail-Closed Gates** | `publish_gate.py`, `tools/check.py`, `guard_v4/` (`guard.py`, `dedupe.py`, `precheck.py`, `ledger.py`) | Enforces 90m freshness, banned-word regex, market-brief blackouts (`08:10 / 14:10 / 20:10 ±20m`), daily caps (`8 TH / 5 IG / 3 Reels`), and SHA-256 dedupe ledger. |
+| **05 · Multi-Platform Delivery** | `gcp_engine.py`, `robust_cdn.py`, `v3_cadence_daemon.py` | GCS CDN primary upload, TG/Threads/IG publishing, `2×180s` IG Reels container polling, and automatic Pillow IG Story cross-posting (`max 4/day`). |
+| **06 · Growth &amp; Supervision** | `video5/keyword_reply.py`, `niche_engagement_pack.py`, `weekly_report.py`, `run_guarded.py` | Config-gated 5m keyword DM (`30/hr` IG / `20/hr` Threads), anti-ban manual comment drafts (`12:45`), read-only weekly saved/shares report, and OS-lock single-instance daemon. |
 
 ---
 
 > ### Live in Production — Powered by SkyEye AI
 >
-> This exact workflow runs in live production every day—publishing real-time BTC/ETH liquidity Reels, SMC/ICT educational carousels, macro briefs, and verified exchange updates across **@dragon_smc_crypto** while routing organic traffic directly to the **SkyEye AI Quantitative Platform**.
+> This exact V4.1 + `video5` workflow runs in live production every day—publishing 60s BTC liquidity Reels, SMC/ICT educational carousels &amp; Reels, data-driven macro analyses, and verified exchange updates across **@dragon_smc_crypto**, routing organic traffic straight to the **SkyEye AI Quantitative Platform**.
 >
-> - **Quant Platform & Tools**: [https://skyeyeai.xyz/zh](https://skyeyeai.xyz/zh)
+> - **Quant Platform &amp; Tools**: [https://skyeyeai.xyz/zh](https://skyeyeai.xyz/zh)
 > - **Instagram (Reels · Carousels · Stories)**: [@dragon_smc_crypto](https://www.instagram.com/dragon_smc_crypto/)
-> - **Threads (Trader Polls & Market Threads)**: [@dragon_smc_crypto](https://www.threads.com/@dragon_smc_crypto)
+> - **Threads (Market Cards &amp; Reels)**: [@dragon_smc_crypto](https://www.threads.com/@dragon_smc_crypto)
 
 ---
 
-## Deterministic Video Rendering Flow
+## Dual Short-Video Rendering Pipeline
 
 <div align="center">
-  <img src="./assets/video-render-flow.svg" alt="Deterministic Short-Video Render Pipeline" width="100%" />
+  <img src="./assets/video-render-flow.svg" alt="Dual Short-Video Render Pipeline" width="100%" />
 </div>
 
-### Fail-Closed Compliance & Publish Gate Flow
+### Fail-Closed Compliance &amp; Publish Decision Flow
 
 ```mermaid
 flowchart TD
-    T["Scheduled Slot (run_guarded.py Single-Lock Daemon)"] --> D["Fetch Spot / Options / News / 6-Exchange Promos"]
-    D --> AI["Vertex AI Grounding (Gemini 3.8 Flash + de_ai_filter + Daily Cap)"]
+    T["Scheduled Slot (run_guarded.py OS-Lock Daemon)"] --> D["Fetch Spot / Options / News / 6-Exchange Promos"]
+    D --> AI["Vertex AI Grounding (Gemini 3.8 Flash + 3-Line Copy + 5-Q / 23-Term Gloss)"]
     AI --> G1{"Layer 1: publish_gate.py"}
     G1 -->|"Fail: Stale / Unverified / Banned"| STOP["Block Release & Log Reason"]
-    G1 -->|"Pass"| REN["Render in .venv (Playwright + FFmpeg -16 LUFS SFX)"]
+    G1 -->|"Pass"| REN["Dual Renderers: .venv Playwright OR video5 Pillow + -16 LUFS SFX"]
     REN --> CHK{"run.ps1 check (LUFS / Fonts / Safe-Area)"}
-    CHK -->|"Pass"| G2{"Layer 2: guard_v4 (Blackout / Dedupe / Ledger)"}
+    CHK -->|"Pass"| G2{"Layer 2: guard_v4 (8 TH / 5 IG / 3 Reels Cap / Blackout / Dedupe)"}
     G2 -->|"LIVE_PUBLISH = False"| DRY["Write to out/test/v4_dryrun/ (Zero External Calls)"]
-    G2 -->|"LIVE_PUBLISH = True"| PUB["Upload GCS CDN -> Publish TG / Threads / IG Reels"]
-    PUB -->|"IG Media ID Confirmed"| STY["Auto-Generate & Publish 1080x1920 IG Story"]
+    G2 -->|"LIVE_PUBLISH = True"| PUB["Upload GCS CDN -> Publish TG / Threads / IG Reels (2x180s Poll)"]
+    PUB -->|"IG Media ID Confirmed"| STY["Auto-Render & Publish 1080x1920 IG Story (Max 4/day)"]
 ```
 
 ---
 
-## Daily & Weekly Automation Cadence (V4.1 + video5)
+## Daily &amp; Weekly Automation Cadence (V4.1 + `video5`)
 
-| Time (UTC+8) | Action | Frequency | Channels | Purpose |
+| Time (UTC+8) | Action | Frequency | Channels &amp; Format | Purpose |
 |---|---|---|---|---|
-| `07:30` | `am_news` | Daily | TG · Threads · IG (+ Story) | Morning macro & crypto briefing card |
-| `09:00` | `promo_fetch` | Daily | Background | Refresh 6-exchange official campaign staging |
-| `11:30` | `smc_carousel` | Tue / Thu / Sun | Threads · IG (`CAROUSEL_ALBUM`) | 6-slide SVG SMC/ICT educational deck |
-| `12:00` | `dashboard` | Daily | TG | Live BTC / ETH spot & derivatives dashboard |
-| `12:45` | `engagement_pack` | Daily | TG Internal Drafts | 5 manual de-AI trader comment drafts (anti-ban) |
-| `15:00` | `noon_news` | Daily | TG · Threads | Midday market catalyst card |
-| `17:00` | `maxpain` | Daily | TG · Threads | Options Max Pain panel with same-day freshness gate |
-| `17:30` | `market_card` | Daily | Threads · IG (`reel` + Story) | 60s BTC 4H liquidity vertical Reel |
-| `18:00` | `promo` | Wed / Sat | TG · Threads | Verified official exchange summary (<=2/wk, clean URLs) |
-| `18:30` | `smc_reel` | Wed / Fri | Threads · IG (`reel` + Story) | Vertical SMC educational video |
-| `19:30` | `skill_short` | Configurable | Threads · IG (`reel` + Story) | Rotating open-source trading & quant tool Reels |
-| `20:30` | `macro_why` | 1x / Week | Threads · IG | Deep-dive price driver breakdown |
-| `21:00` | `pm_news` | Daily | TG · Threads · IG (+ Story) | Evening news brief + Monday macro calendar |
-| `23:30` | `growth_analytics` | Daily / Sun | Reports & Review | Snapshot + 3-day cold-start / weekly AI review |
+| `07:30` | `am_news` | Daily | TG (`photo`) · Threads (`image`) · IG (`image` + Story) | Morning macro &amp; finance briefing card |
+| `09:00` | `promo_fetch` | Daily | Background | Refresh 6-exchange official campaign staging (`campaigns_staged.json`) |
+| `11:30` | `smc_carousel` | Tue / Thu / Sun | Threads (`image`) · IG (`CAROUSEL_ALBUM` + Story) | 6-deck rotating SVG SMC/ICT educational carousels |
+| `12:00` | `dashboard` | Daily | TG (`photo`) | Live BTC / ETH spot &amp; derivatives dashboard |
+| `12:45` | `engagement_pack` | Daily | TG Internal Drafts | 5 manual de-AI trader comment drafts (anti-ban protection) |
+| `15:00` | `noon_news` | Daily | TG (`photo`) · Threads (`image`) | Midday market catalyst card |
+| `17:00` | `maxpain` | Daily | TG (`photo`) · Threads (`image`) | Options Max Pain panel with same-day freshness gate |
+| `17:30` | `market_card` | Daily | Threads (`reel`) · IG (`reel` + Story) | 60s BTC 4H liquidity vertical Reel (`video5/liquidity.py`) |
+| `18:00` | `promo` | Wed / Sat | TG (`photo`) · Threads (`image`) + Partner Report | Verified exchange summary (&lt;=2/ISO week, clean official URLs) |
+| `18:30` | `smc_reel` | Wed / Fri | IG (`reel` + Story) | SMC carousel concepts rendered as vertical Reels (`video5/smc_reel.py`) |
+| `19:30` | `skill_short` | Daily | Threads (`reel`) · IG (`reel` + Story) | Rotating trading &amp; risk-management tip Reels (`video5/skill_short.py`) |
+| `20:30` | `macro_why` | Mon–Fri (1x/wk) | TG · Threads | 100% data-driven "Why It Moved" brief on `\|BTC 24h\| >= 3%` or Fri fallback |
+| `21:00` | `pm_news` | Daily | TG (`photo`) · Threads (`image`) · IG (`image` + Story) | Evening news brief + Monday macro calendar |
+| `22:00` | `calendar_builder` | Sun | Background + Audit Bot | Auto-builds next week's official macro event calendar |
+| `23:30` | `self_audit` | Daily | Reports &amp; Review Engine | `growth_analytics.py` + adaptive 3-day/weekly `gemini-4-argon` review |
+
+> **Manual / Guarded Slot**: `Sat 11:00 explainer` remains in `CADENCE` as a precheck-guarded slot until macro explainer slides are staged manually.
 
 ---
 
@@ -112,12 +124,12 @@ npx skills add xu3u4jo3-svg/skyeye-social-automation-skill
 ```
 
 ### Option 2: Manual Installation (Antigravity / Claude Code)
-Copy the `skills/skyeye-social-automation/` folder into your global agent skills directory:
+Copy `skills/skyeye-social-automation/` into your global agent skills directory:
 - **Antigravity (Windows)**: `C:\Users\<USER>\.gemini\config\skills\skyeye-social-automation\`
 - **Claude Code / POSIX**: `~/.claude/skills/skyeye-social-automation/`
 
 Inside the skill package:
-- [skills/skyeye-social-automation/SKILL.md](./skills/skyeye-social-automation/SKILL.md) — Core skill rules & operations playbook
+- [skills/skyeye-social-automation/SKILL.md](./skills/skyeye-social-automation/SKILL.md) — Core skill rules &amp; V4.1/`video5` operations playbook
 - [skills/skyeye-social-automation/references/step_by_step_blueprint.en.md](./skills/skyeye-social-automation/references/step_by_step_blueprint.en.md) — Complete English from-scratch blueprint
 - [skills/skyeye-social-automation/references/step_by_step_blueprint.md](./skills/skyeye-social-automation/references/step_by_step_blueprint.md) — 繁體中文從零建置完整藍圖
 
@@ -128,7 +140,7 @@ Inside the skill package:
 This repository contains **architecture instructions only**—zero real API keys, tokens, chat IDs, GCP project IDs, or private referral links:
 1. Reference only environment variable names (see [.env.example](./.env.example)).
 2. Keep `.env`, `secrets/`, `*.session`, and service account JSON files excluded via [.gitignore](./.gitignore).
-3. Always test schedule or template changes under `LIVE_PUBLISH = False` dry-run mode before enabling live publishing.
+3. Keep `data/keyword_replies.json` and `LIVE_PUBLISH` toggled off (`false` / dry-run) during any development or template testing.
 
 ---
 
@@ -136,8 +148,8 @@ This repository contains **architecture instructions only**—zero real API keys
 
 | Channel | Handle / Link | What You'll Find |
 |---|---|---|
-| **Official Website** | [https://skyeyeai.xyz/zh](https://skyeyeai.xyz/zh) | Quantitative strategy tools, market dashboards & SkyEye ecosystem |
-| **Instagram** | [@dragon_smc_crypto](https://www.instagram.com/dragon_smc_crypto/) | Daily BTC liquidity Reels, SMC SVG carousels & market Stories |
-| **Threads** | [@dragon_smc_crypto](https://www.threads.com/@dragon_smc_crypto) | Real-time market takes, trader discussions & news cards |
+| **Official Website** | [https://skyeyeai.xyz/zh](https://skyeyeai.xyz/zh) | Quantitative strategy tools, market dashboards &amp; SkyEye ecosystem |
+| **Instagram** | [@dragon_smc_crypto](https://www.instagram.com/dragon_smc_crypto/) | Daily BTC liquidity Reels, SMC carousels &amp; market Stories |
+| **Threads** | [@dragon_smc_crypto](https://www.threads.com/@dragon_smc_crypto) | Real-time market cards, macro takes &amp; trading tip Reels |
 
 > **Disclaimer**: This repository documents an engineering and content-automation workflow for educational and technical reference only. Nothing in this skill or its generated templates constitutes financial or investment advice.
