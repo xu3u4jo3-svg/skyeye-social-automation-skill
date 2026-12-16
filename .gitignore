@@ -1,0 +1,27 @@
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+secrets/
+*.session
+*.session-journal
+*credentials*.json
+*service_account*.json
+*service-account*.json
+
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated media, logs & runtime state
+out/
+skills_out/
+logs/
+reports/
+*.log
+*.mp4
+*.wav
+*.png
+*.jpg
